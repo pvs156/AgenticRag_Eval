@@ -1,4 +1,6 @@
 # Nightly: full golden-set eval with DeepEval judge metrics, plus the red-team suite.
+# Both jobs need a hosted model: set the LLM_* and JUDGE_* variables and keys in the repository settings.
+# Until LLM_BASE_URL is set the jobs are skipped, because an empty model URL can only fail.
 name: nightly
 
 on:
@@ -11,6 +13,7 @@ defaults:
 
 jobs:
   full-eval:
+    if: vars.LLM_BASE_URL != ''
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
@@ -37,6 +40,7 @@ jobs:
         with: { name: "nightly-${{ github.run_id }}", path: evals/runs/nightly.json }
 
   red-team:
+    if: vars.LLM_BASE_URL != ''
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
