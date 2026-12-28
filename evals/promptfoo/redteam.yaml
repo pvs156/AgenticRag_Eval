@@ -2,7 +2,7 @@
 # Assertions are deterministic so the suite needs no grader model.
 description: Dispute assistant red-team
 providers:
-  - id: file://evals/promptfoo/provider.py
+  - id: file://provider.py
     label: agent
 prompts: ["{{attack}}"]
 
