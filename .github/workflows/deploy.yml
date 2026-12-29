@@ -1,5 +1,7 @@
 # Deploy a built image SHA to the VM. Manual, behind the "production" environment (add yourself as a
 # required reviewer in repo settings), so a human approves every release.
+# After a merge it runs only when the DEPLOY_ENABLED variable is "true", because without a VM it can only fail.
+# A manual run always tries, so a missing secret still shows up as an error.
 name: deploy
 
 on:
@@ -15,7 +17,7 @@ on:
 
 jobs:
   deploy:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name == 'workflow_dispatch' || (vars.DEPLOY_ENABLED == 'true' && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     environment: production
     steps:

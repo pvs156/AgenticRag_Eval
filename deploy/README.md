@@ -65,6 +65,6 @@ Check each provider's current free-tier terms when you sign up; they change.
   - `VM_HOST`, `VM_USER`, `VM_SSH_KEY`
   - `LLM_API_KEY` (optional; CI falls back to a local Ollama model)
   - `JUDGE_API_KEY` (optional)
-- **Repository variables:** `LLM_BASE_URL`, `LLM_MODEL`, `JUDGE_BASE_URL`, `JUDGE_MODEL`.
+- **Repository variables:** `DEPLOY_ENABLED` (set to `true` once the VM and its secrets exist; until then merges skip the deploy), `LLM_BASE_URL`, `LLM_MODEL`, `JUDGE_BASE_URL`, `JUDGE_MODEL`.
 
 See [RUNBOOK.md](RUNBOOK.md) for operations.
