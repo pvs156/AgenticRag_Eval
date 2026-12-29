@@ -5,7 +5,10 @@ An agentic RAG assistant for bank customers with card and account disputes, scam
 - **Grounded:** every answer rests on the official text of Regulation E and Regulation Z.
 - **Exact deadlines:** they are computed by tested code, never by the model.
 - **Gated releases:** a DeepEval-style eval suite runs on every pull request.
-- **Monitored:** Langfuse traces and scores live traffic, and Prometheus and Grafana track the service.
+- **Tested on a hosted model:** 45 golden and 16 held-out cases with `openai/gpt-oss-120b`. [Results and limits](evals/RESULTS.md).
+- **Monitoring built in:** Langfuse tracing and scoring, with Prometheus and Grafana for the service.
+
+**Status:** there is no public deployment yet. Run it locally with the steps below, or deploy it to your own server.
 
 > Demonstration project. Not financial or legal advice. Uses public regulation text only; never enter real account details.
 
